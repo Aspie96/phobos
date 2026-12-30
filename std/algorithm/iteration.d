@@ -675,6 +675,7 @@ if (fun.length >= 1)
     auto squares =
         chain(only(1, 2, 3, 4), only(5, 6)).map!(a => a * a);
     assert(equal(squares, only(1, 4, 9, 16, 25, 36)));
+    assert(squares.length == 6);
 }
 
 /**
@@ -754,6 +755,14 @@ private struct MapResult(alias fun, Range)
         @property bool empty()
         {
             return _input.empty;
+        }
+
+        static if (__traits(compiles, { size_t l = _input.length; }))
+        {
+            @property auto length()
+            {
+                return _input.length;
+            }
         }
     }
 
